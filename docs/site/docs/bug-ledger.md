@@ -1770,6 +1770,7 @@ Entries are listed by ID. The page carries no totals, so a pull request that add
 | [BF-a9264aa](#bf-a9264aa) | A tool running under the Durable core's Cloudflare host and `pi-durable` facade now has `api.now()`, the… | PiG's own defect | All platforms | 0.7.0 |
 | [BF-a94455c](#bf-a94455c) | The durable code mode joins the text items of a script's output in linear time (Pi f11e50f7… | PiG's own defect | All platforms | 0.5.0 |
 | [BF-a94c58f](#bf-a94c58f) | RPC mode: a Go, Rust, Python or Lisp extension's `agent_settled` or `agent_before_settle` handler, command or… | PiG's own defect | All platforms | 0.8.0 |
+| [BF-a9529ea](#bf-a9529ea) | Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into… | PiG's own defect | All platforms | Unreleased |
 | [BF-a966fc9](#bf-a966fc9) | Encoding every built-in model, as an extension host does when it attaches, no longer leaves 1.2 MB of… | PiG's own defect | All platforms | 0.8.0 |
 | [BF-a967e74](#bf-a967e74) | A Chord HTTP socket's once-listener (the close hook an upgrade keeps its connection by) could run before it… | PiG's own defect | All platforms | 0.7.0 |
 | [BF-a9757c8](#bf-a9757c8) | A Cloudflare model built with `coding.BuildModel` and streamed through its own `Provider` resolves… | PiG's own defect | All platforms | 0.5.0 |
@@ -26887,6 +26888,20 @@ Entries are listed by ID. The page carries no totals, so a pull request that add
 - **Fix commits:** `a94c58f227` (2026-11-06)
 - **Tests:** `coding/extension/host/subprocess/command_window_test.go::TestSettleTailCountsNativeHandlerSuspendedByTheQuantum`, `coding/extension/host/subprocess/handler_quantum_test.go::TestHandlerAnsweringWithinTheQuantumIsNotSuspended`, `coding/extension/host/subprocess/handler_quantum_test.go::TestHandlerOutlivingTheQuantumIsSuspended`, `coding/extension/host/subprocess/handler_quantum_test.go::TestRequestWithoutTheQuantumSetsNoTimer`
 - **Release note:** RPC mode: a Go, Rust, Python or Lisp extension's `agent_settled` or `agent_before_settle` handler, command or input handler that waits on the network or another blocking call no longer holds every later RPC command, `get_state` included, until it returns. The host takes such a handler to be waiting once it has run for 250 ms, as Pi's event loop serves stdin while a handler awaits; handlers that answer sooner keep their order.
+
+### BF-a9529ea
+
+**Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into…**
+
+- **Source:** PiG's own defect
+- **Symptom:** Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into the replay caches.
+- **Root cause:** The context branch and projection caches independently decoded opaque custom records that contribute no model messages.
+- **User impact:** Behavior differed from Pi
+- **Platform:** All platforms
+- **Fixed in:** Unreleased
+- **Fix commits:** `a9529ea64e` (2026-12-07)
+- **Tests:** `coding/session_custom_context_test.go::TestResumeAndContextUsageSkipOpaqueCustomBodies`
+- **Release note:** Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into the replay caches. Explicit history reads still return the complete records.
 
 ### BF-a966fc9
 

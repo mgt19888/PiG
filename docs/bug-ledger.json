@@ -47709,6 +47709,28 @@
       ]
     },
     {
+      "id": "BF-a9529ea",
+      "title": "Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into…",
+      "symptom": "Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into the replay caches.",
+      "rootCause": "The context branch and projection caches independently decoded opaque custom records that contribute no model messages.",
+      "rootCauseSource": "release note",
+      "userImpact": "Behavior differed from Pi",
+      "platform": "All platforms",
+      "class": "own",
+      "fixedIn": "Unreleased",
+      "releaseNote": "Resuming a file-backed session and estimating its context usage no longer load plain custom entry bodies into the replay caches. Explicit history reads still return the complete records.",
+      "origin": "release note",
+      "commits": [
+        {
+          "hash": "a9529ea64e",
+          "date": "2026-12-07"
+        }
+      ],
+      "tests": [
+        "coding/session_custom_context_test.go::TestResumeAndContextUsageSkipOpaqueCustomBodies"
+      ]
+    },
+    {
       "id": "BF-a966fc9",
       "title": "Encoding every built-in model, as an extension host does when it attaches, no longer leaves 1.2 MB of…",
       "symptom": "Encoding every built-in model, as an extension host does when it attaches, no longer leaves 1.2 MB of per-model comparison encodings on the heap: a built-in model's baseline is kept as a 32-byte SHA-256 digest in a fixed array, so the heap retained after the encoding is 1.07 MB, not 2.27 MB, and the encoding allocates 0.2 MB less.",
